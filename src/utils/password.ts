@@ -1,4 +1,4 @@
-import { randomBytes, scrypt, type ScryptOptions } from 'node:crypto';
+import { randomBytes, scrypt, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 
 interface ParseScryptParam {
   N: number;
@@ -21,10 +21,15 @@ function scryptAsync(password: string, salt: Buffer, options: ScryptOptions): Pr
     scrypt(password.normalize('NFKC'), salt, KEY_LENGTH, options, (error, derivedKey) => {
       if (error) reject(error);
       else resolve(derivedKey);
-    })
+    });
   });
 }
 
+/**
+ *
+ * @param password Raw password
+ * @returns string
+ */
 export async function hashPassword(password: string): Promise<string> {
   const salt = randomBytes(SALT_LENGTH);
   const derivedKey = await scryptAsync(password, salt, SCRYPT_OPTS);
@@ -38,7 +43,7 @@ function parseScryptParam(params: string | undefined): ParseScryptParam | null {
   const map = new Map<string, number>();
   for (const pair of params.split(',')) {
     const [k, v] = pair.split('=');
-    const num = Number(v)
+    const num = Number(v);
 
     if (!k || !Number.isSafeInteger(num) || num <= 0) {
       return null;
@@ -56,22 +61,37 @@ function parseScryptParam(params: string | undefined): ParseScryptParam | null {
   return { N, r, p };
 }
 
+/**
+ * Verify password
+ *
+ * @param storedHash A hashed password
+ * @param password Raw passowrd
+ * @returns boolean
+ */
 export async function verifyPassword(storedHash: string, password: string): Promise<boolean> {
   const parts = storedHash.split('$');
 
   // Expected format: ["", "scrypt", "N=...,r=...,p=...", "<saltHex>", "<keyHex>"]
-  if (parts.length !== 5 && parts[1] !== 'scrypt') {
-    return false;
-  }
+  if (parts.length !== 5 && parts[1] !== 'scrypt') return false;
 
   const [, , paramStr, saltHex, keyHex] = parts;
 
-  const params = Object.fromEntries(
-    paramStr?.split(',').map((pair) => {
-      const [k, v] = pair.split('=');
-      return [k, Number(v)];
-    }) ?? []
-  );
+  const params = parseScryptParam(paramStr);
+  if (!params || !saltHex || !keyHex) return false;
 
-  return true;
+  const salt = Buffer.from(saltHex, 'hex');
+
+  const keyBuffer = Buffer.from(keyHex, 'hex');
+  if (keyBuffer.length !== KEY_LENGTH) return false;
+
+  const options: ScryptOptions = {
+    N: params.N,
+    r: params.r,
+    p: params.p,
+    maxmem: 128 * params.N * params.r * 2,
+  };
+
+  const derivedKey = await scryptAsync(password, salt, options);
+
+  return timingSafeEqual(keyBuffer, derivedKey);
 }
