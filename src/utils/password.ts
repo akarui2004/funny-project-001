@@ -72,7 +72,7 @@ export async function verifyPassword(storedHash: string, password: string): Prom
   const parts = storedHash.split('$');
 
   // Expected format: ["", "scrypt", "N=...,r=...,p=...", "<saltHex>", "<keyHex>"]
-  if (parts.length !== 5 && parts[1] !== 'scrypt') return false;
+  if (parts.length !== 5 || parts[1] !== 'scrypt') return false;
 
   const [, , paramStr, saltHex, keyHex] = parts;
 
@@ -80,6 +80,7 @@ export async function verifyPassword(storedHash: string, password: string): Prom
   if (!params || !saltHex || !keyHex) return false;
 
   const salt = Buffer.from(saltHex, 'hex');
+  if (salt.length !== SALT_LENGTH) return false;
 
   const keyBuffer = Buffer.from(keyHex, 'hex');
   if (keyBuffer.length !== KEY_LENGTH) return false;
