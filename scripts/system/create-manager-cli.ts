@@ -1,6 +1,7 @@
 import { input, password } from '@inquirer/prompts';
 import { BaseCli } from 'scripts/base-cli';
 import { appDb } from 'src/app';
+import { hashPassword } from 'src/utils';
 
 interface CreateManagerInterface {
   // Important information
@@ -35,7 +36,7 @@ class CreateManagerCli extends BaseCli {
 
     try {
       // create manager info
-      const managerId = await trx.insertInto('managers')
+      const managerObj = await trx.insertInto('managers')
         .values({
           fullName: managerInputs.fullName,
           email: managerInputs.email,
@@ -48,6 +49,25 @@ class CreateManagerCli extends BaseCli {
         .executeTakeFirstOrThrow();
 
       // create entity
+      const entityObj = await trx.insertInto('entities')
+        .values({
+          actorId: managerObj.id,
+          actorType: 'manager',
+          isActive: true,
+        })
+        .returning('id')
+        .executeTakeFirstOrThrow();
+
+      const hashedPassword = await hashPassword(password);
+
+      // create credential
+      await trx.insertInto('credentials')
+        .values({
+          entityId: entityObj.id,
+          identifier: username,
+          secret: hashedPassword,
+          type: 'password',
+        }).execute();
 
       await trx.commit().execute();
     } catch (error) {
