@@ -32,7 +32,7 @@ export interface Entities {
   deletedAt: Timestamp | null;
   id: Generated<string>;
   isActive: Generated<boolean | null>;
-  tenantId: string;
+  tenantId: string | null;
   updatedAt: Generated<Timestamp>;
 }
 
@@ -42,7 +42,7 @@ export interface EntityPermissions {
   entityId: string;
   id: Generated<string>;
   permissionId: string;
-  tenantId: string;
+  tenantId: string | null;
   updatedAt: Generated<Timestamp>;
   updatedBy: string | null;
 }
@@ -53,7 +53,7 @@ export interface EntityRoles {
   entityId: string;
   id: Generated<string>;
   roleId: string;
-  tenantId: string;
+  tenantId: string | null;
   updatedAt: Generated<Timestamp>;
   updatedBy: string | null;
 }

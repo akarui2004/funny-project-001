@@ -31,7 +31,7 @@ Table tenant_domains {
 
 Table entities {
   id uuid [not null, pk]
-  tenantId uuid [not null, ref: > tenants.id]
+  tenantId uuid [null, ref: >? tenants.id] // can be null due to the manager is the highest role for platform
   actorType varchar(255) [not null]
   actorId uuid [not null, unique]
   isActive bool [null, default: true, note: "Active or Deactive"]
@@ -49,12 +49,11 @@ Ref: entities.actorId - managers.id
 
 // Dep: users -> entities [note: "1 user per 1 entity with actorType is user"]
 // Dep: operators -> entities [note: "1 operator per 1 entity with actorType is operator"]
-// Dep: managers -> entities [note: "1 manager per 1 entity with actorType is manager"]
 
 Table entity_roles {
   id uuid [not null, pk]
   entityId uuid [not null, ref: > entities.id]
-  tenantId uuid [not null, ref: > tenants.id, note: "Optional, but added to keep things clean and clear."]
+  tenantId uuid [null, ref: >? tenants.id, note: "Optional, but added to keep things clean and clear."]
   roleId uuid [not null, ref: > roles.id]
   createdBy uuid [not null, ref: > entities.id, note: "Who create this?"]
   updatedBy uuid [not null, ref: > entities.id, note: "Who modify this?"]
@@ -70,7 +69,7 @@ Table entity_permissions {
   id uuid [not null, pk]
   entityId uuid [not null, ref: > entities.id]
   permissionId uuid [not null, ref: > permissions.id]
-  tenantId uuid [not null, ref: > tenants.id]
+  tenantId uuid [null, ref: >? tenants.id]
   effect entity_permission_effect [not null]
   reason text [not null]
   createdBy uuid [not null, ref: > entities.id, note: "Who create this?"]
