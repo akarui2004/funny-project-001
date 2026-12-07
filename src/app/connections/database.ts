@@ -5,6 +5,7 @@ import { getErrorMessage } from 'src/utils/get-error-message';
 import { createModuleLogger } from 'src/utils/logger';
 import { TDatasourceSchema } from '../config-loader/config.type';
 import { buildPgPoolConfig } from './build-pg-pool-config';
+import { DB } from 'src/types/database-types';
 
 const log = createModuleLogger('db');
 
@@ -23,7 +24,7 @@ class DatabaseManager {
       return;
     }
 
-    const db = new Kysely<any>({
+    const db = new Kysely<DB>({
       dialect: new PostgresDialect({ pool: new Pool(buildPgPoolConfig(this.dbConfig[connType])) }),
       // SQL goes through winston (visible with LOG_LEVEL=debug). Parameters are never logged: they carry passwords and secrets
       log: (event) => {
@@ -83,7 +84,7 @@ class DatabaseManager {
    * Same contract as appRedis.getClient(): throw instead of returning null, so callers never null-check.
    * No default for DB on purpose: each caller states the tables it may touch (a module passes only its own).
    */
-  public getDb<DB>(connType: keyof TDatasourceSchema = 'master'): Kysely<DB> {
+  public getDb(connType: keyof TDatasourceSchema = 'master'): Kysely<DB> {
     const client = this.dbClients[connType];
     if (!client) {
       throw new Error(`[DB] Connection '${String(connType)}' is not initialized. Call appDb.initialize() first.`);

@@ -28,7 +28,7 @@ const bootstrap = async () => {
   await appDb.initialize('master');
 
   const readiness = {
-    db: () => sql`select 1`.execute(appDb.getDb<Record<string, never>>()),
+    db: () => sql`select 1`.execute(appDb.getDb()),
     redis: () => appRedis.getClient('master').ping(),
     queue: () => appRedis.getClient('queue').ping(),
   };

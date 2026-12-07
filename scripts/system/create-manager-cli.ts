@@ -1,5 +1,6 @@
 import { input, password } from '@inquirer/prompts';
 import { BaseCli } from 'scripts/base-cli';
+import { appDb } from 'src/app';
 
 interface CreateManagerInterface {
   // Important information
@@ -25,10 +26,36 @@ class CreateManagerCli extends BaseCli {
   public async execute(...args: any[]): Promise<void> {
     const answer = await this.getInteractiveInput();
 
+    await appDb.initialize('master');
+    const db = appDb.getDb('master');
+
+    const trx = await db.startTransaction().execute();
+
+    const { username, password, ...managerInputs } = answer;
+
     try {
-      //
+      // create manager info
+      const managerId = await trx.insertInto('managers')
+        .values({
+          fullName: managerInputs.fullName,
+          email: managerInputs.email,
+          mobile: managerInputs.mobile,
+          homePhone: managerInputs.homePhone,
+          address: managerInputs.address,
+          bio: managerInputs.bio,
+        })
+        .returning('id')
+        .executeTakeFirstOrThrow();
+
+      // create entity
+
+      await trx.commit().execute();
     } catch (error) {
-      //
+      if (!trx.isCommitted && !trx.isRolledBack) {
+        await trx.rollback().execute();
+      }
+    } finally {
+      await appDb.disconnectAll();
     }
   }
 
