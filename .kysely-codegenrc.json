@@ -1,0 +1,6 @@
+{
+  "dialect": "postgres",
+  "url": "env(DATABASE_URL)",
+  "outFile": "src/types/database-types.ts",
+  "excludePattern": "public.*_migration*"
+}

@@ -59,7 +59,7 @@ export async function up(db: Kysely<any>): Promise<void> {
   await db.schema
     .createTable('entities')
     .$call(primaryKey)
-    .addColumn('tenantId', 'uuid', (col) => col.references('tenants.id').onDelete('cascade').notNull())
+    .addColumn('tenantId', 'uuid', (col) => col.references('tenants.id').onDelete('cascade'))
     .addColumn('actorType', 'varchar(128)', (col) => col.notNull())
     .addColumn('actorId', 'uuid', (col) => col.notNull())
     .addColumn('isActive', 'boolean', (col) => col.defaultTo(true))
