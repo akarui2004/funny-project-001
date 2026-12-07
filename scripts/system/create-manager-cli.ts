@@ -1,9 +1,17 @@
 import { input, password } from '@inquirer/prompts';
+import { Selectable } from 'kysely';
 import { BaseCli } from 'scripts/base-cli';
-import { appDb } from 'src/app';
+import { DbConnection, withTransaction } from 'src/db/tx-helpers';
+import { Managers } from 'src/types/database-types';
 import { hashPassword } from 'src/utils';
 
-interface CreateManagerInterface {
+interface ManagerCredential {
+  // Credential
+  identifier: string;
+  rawPassword: string;
+}
+
+interface ManagerEntity extends ManagerCredential {
   // Important information
   fullName: string;
   email: string;
@@ -13,11 +21,10 @@ interface CreateManagerInterface {
   // Optional information
   address?: string;
   bio?: string;
-
-  // Credential
-  username: string;
-  password: string;
 }
+
+type ManagerRow = Selectable<Managers>;
+type ManagerInput = Omit<ManagerEntity, 'identifier' | 'rawPassword'>;
 
 class CreateManagerCli extends BaseCli {
   protected name: string = 'manager:create';
@@ -27,68 +34,67 @@ class CreateManagerCli extends BaseCli {
   public async execute(...args: any[]): Promise<void> {
     const answer = await this.getInteractiveInput();
 
-    await appDb.initialize('master');
-    const db = appDb.getDb('master');
+    const { identifier, rawPassword, ...rest } = answer;
+    const managerInputs: ManagerInput = rest;
+    const credentials: ManagerCredential = { identifier, rawPassword };
 
-    const trx = await db.startTransaction().execute();
-
-    const { username, password, ...managerInputs } = answer;
-
-    try {
-      // create manager info
-      const managerObj = await trx.insertInto('managers')
-        .values({
-          fullName: managerInputs.fullName,
-          email: managerInputs.email,
-          mobile: managerInputs.mobile,
-          homePhone: managerInputs.homePhone,
-          address: managerInputs.address,
-          bio: managerInputs.bio,
-        })
-        .returning('id')
-        .executeTakeFirstOrThrow();
-
-      // create entity
-      const entityObj = await trx.insertInto('entities')
-        .values({
-          actorId: managerObj.id,
-          actorType: 'manager',
-          isActive: true,
-        })
-        .returning('id')
-        .executeTakeFirstOrThrow();
-
-      const hashedPassword = await hashPassword(password);
-
-      // create credential
-      await trx.insertInto('credentials')
-        .values({
-          entityId: entityObj.id,
-          identifier: username,
-          secret: hashedPassword,
-          type: 'password',
-        }).execute();
-
-      await trx.commit().execute();
-    } catch (error) {
-      if (!trx.isCommitted && !trx.isRolledBack) {
-        await trx.rollback().execute();
-      }
-    } finally {
-      await appDb.disconnectAll();
-    }
+    await withTransaction(async (trx) => {
+      const managerInfo = await this.createManagerInfo(trx, managerInputs);
+      await this.createEntityCredential(trx, managerInfo.id, credentials);
+    });
   }
 
-  public async getInteractiveInput(): Promise<CreateManagerInterface> {
-    return {
-      username: await input({ message: 'Enter username: ' }),
-      password: await password({ message: 'Enter password: ' }),
+  private async createManagerInfo(
+    db: DbConnection,
+    inputParams: ManagerInput
+  ): Promise<ManagerRow> {
+    return await db.insertInto('managers')
+      .values({
+        fullName: inputParams.fullName,
+        email: inputParams.email,
+        mobile: inputParams.mobile,
+        homePhone: inputParams.homePhone,
+        address: inputParams.address,
+        bio: inputParams.bio,
+      })
+      .returningAll()
+      .executeTakeFirstOrThrow();
+  }
 
+  private async createEntityCredential(
+    db: DbConnection,
+    managerId: string,
+    credentials: ManagerCredential
+  ): Promise<void> {
+    const entityObj = await db.insertInto('entities')
+      .values({
+        actorId: managerId,
+        actorType: 'manager',
+        isActive: true,
+      })
+      .returningAll()
+      .executeTakeFirstOrThrow();
+
+    const { identifier, rawPassword } = credentials;
+    const hashedPassword = await hashPassword(rawPassword);
+
+    await db.insertInto('credentials')
+      .values({
+        entityId: entityObj.id,
+        identifier,
+        secret: hashedPassword,
+        type: 'password',
+      }).execute();
+  }
+
+  private async getInteractiveInput(): Promise<ManagerEntity> {
+    return {
+      identifier: await input({ message: 'Enter username: ' }),
+      rawPassword: await password({ message: 'Enter password: ' }),
       fullName: await input({ message: 'Enter name: ' }),
       email: await input({ message: 'Enter email: ' }),
       mobile: await input({ message: 'Enter mobile: ' }),
       homePhone: await input({ message: 'Enter home phone: ' }),
-
       address: await input({ message: 'Enter address: ', required: false }),
       bio: await input({ message: 'Enter bio: ', required: false }),
     };

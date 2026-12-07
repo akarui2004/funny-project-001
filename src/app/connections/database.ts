@@ -92,6 +92,18 @@ class DatabaseManager {
 
     return client as Kysely<DB>;
   }
+
+  /**
+   * Initializes the given connection if not already active and returns its Kysely instance.
+   * Unlike `getDb()`, this safely ensures initialization first (handy for CLI scripts and jobs).
+   *
+   * @param connType - Datasource connection key (defaults to `'master'`).
+   * @returns The initialized `Kysely<DB>` instance for the connection.
+  */
+  public async getInitializedDb(connType: keyof TDatasourceSchema = 'master'): Promise<Kysely<DB>> {
+    await this.initialize(connType);
+    return this.getDb(connType);
+  }
 }
 
 export const appDb = new DatabaseManager();
