@@ -11,6 +11,7 @@ export interface RoleDefinition<TCode extends RoleCode = RoleCode> {
   code: TCode;
   description: string;
   isSystem: boolean;
+  tenantId?: string;
 }
 
 export type ManagerRoleDefinition = RoleDefinition<ManagerRoleCode>;
