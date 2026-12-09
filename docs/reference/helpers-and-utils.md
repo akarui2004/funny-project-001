@@ -20,7 +20,6 @@ All imports use the `src/...` alias, never relative paths across folders.
 | Throw an HTTP error | `HttpError.notFound(...)` etc. | `src/http/errors/http-error` |
 | Validate params / body / query with Zod | `validateRequest({...})` | `src/http/middlewares` |
 | Restrict / block routes by IP | `ipAllowlist(rules)` / `ipBlacklist(rules)` | `src/http/middlewares` |
-| Brand a number as non-negative | `toUInt` / `toUBigInt` | `src/utils` |
 | Read config | `appConfig` | `src/app` |
 | Query PostgreSQL / Redis | `appDb.getDb<DB>()` / `appRedis.getClient(...)` | `src/app` |
 | Get project / config / logs paths | `DEFAULTS.ROOT_DIR`, `.CONFIG_DIR`, `.LOGS_DIR` | `src/constants` |
@@ -31,7 +30,7 @@ All imports use the `src/...` alias, never relative paths across folders.
 ## `src/utils`
 
 Barrel `src/utils/index.ts` exports `getErrorMessage`, `logger`,
-`createModuleLogger`, `toUInt`, `toUBigInt`.
+`createModuleLogger`.
 
 > Do **not** import `resolve-project-root` through the barrel (circular with the
 > logger) and import `get-client-ip` by its file path. Both are intentionally
@@ -70,11 +69,6 @@ try { await doWork(); } catch (error) { logger.error(`failed: ${getErrorMessage(
 - `socketIp`: TCP peer (client or nearest proxy). Not spoofable.
 - `forwardedChain`: hops resolved by Express; empty unless `trust proxy` is set.
 - Never read `X-Forwarded-For`, `X-Real-IP`, `CF-Connecting-IP` yourself: clients can fake them. Trust is controlled by `[http] trustProxy` (see [configuration.md](../setup/configuration.md)).
-
-### `toUInt(n)` / `toUBigInt(n)` — `numbers.ts`
-
-Validate and brand a value as `UnsignedInteger` / `UnsignedBigInteger`
-(types in `src/types/common-types.ts`). Throw if negative (`toUInt` also if not an integer).
 
 ### `resolveRootDir(startDir, marker)` — `resolve-project-root.ts`
 
