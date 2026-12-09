@@ -17,7 +17,7 @@ class MigrateCli extends BaseCli {
     command.option('-s, --source <name>', 'Migration source to undo with "down"', 'platform');
   }
 
-  public async execute(options: MigrateOptions): Promise<void> {
+  protected async execute(options: MigrateOptions): Promise<void> {
     await appDb.initialize('master');
     try {
       for (const source of MIGRATION_SOURCES) await this.status(source);

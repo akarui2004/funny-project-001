@@ -19,7 +19,7 @@ export abstract class BaseCli {
   protected addOptions?(command: Command): void;
 
   // Main entry point for command logic
-  public abstract execute(...args: any[]): Promise<void> | void;
+  protected abstract execute(...args: any[]): Promise<void> | void;
 
   /**
    * Configures the command instance and attaches action handlers
@@ -27,8 +27,10 @@ export abstract class BaseCli {
    * @returns Command
    */
   protected build(): Command {
-    const cmd = this.program.command(this.name).description(this.description);
+    let cmd = this.program;
 
+    if (this.name) cmd = cmd.command(this.name);
+    if (this.description) cmd = cmd.description(this.description);
     if (this.addArguments) this.addArguments(cmd);
     if (this.addOptions) this.addOptions(cmd);
 
