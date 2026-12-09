@@ -31,7 +31,7 @@ class CreateManagerCli extends BaseCli {
 
   protected description: string = 'Create manager';
 
-  public async execute(...args: any[]): Promise<void> {
+  protected async execute(...args: any[]): Promise<void> {
     const answer = await this.getInteractiveInput();
 
     const { identifier, rawPassword, ...rest } = answer;
