@@ -17,6 +17,8 @@ export async function up(db: Kysely<any>): Promise<void> {
     .addUniqueConstraint('uniq_entity_role', ['entityId', 'roleId'])
     .execute();
 
+  await db.schema.createIndex('idx_entity_roles_role').on('entity_roles').column('roleId').execute();
+
   await db.schema
     .createTable('entity_permissions')
     .$call(primaryKey)
@@ -28,6 +30,8 @@ export async function up(db: Kysely<any>): Promise<void> {
     .$call(timestamps)
     .addUniqueConstraint('uniq_entity_permission', ['entityId', 'permissionId'])
     .execute();
+
+  await db.schema.createIndex('idx_entity_permissions_permission').on('entity_permissions').column('permissionId').execute();
 }
 
 export async function down(db: Kysely<any>): Promise<void> {
