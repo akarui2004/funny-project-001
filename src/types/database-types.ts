@@ -5,13 +5,9 @@
 
 import type { ColumnType } from "kysely";
 
-export type CredentialType = "oauth" | "password" | "public_key" | "totp";
-
 export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
   ? ColumnType<S, I | undefined, U>
   : ColumnType<T, T | undefined, T>;
-
-export type TenantStatus = "active" | "deactive" | "suspended";
 
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 
@@ -21,7 +17,7 @@ export interface Credentials {
   id: Generated<string>;
   identifier: string;
   secret: string;
-  type: Generated<CredentialType>;
+  type: Generated<string>;
   updatedAt: Generated<Timestamp>;
 }
 
@@ -31,7 +27,7 @@ export interface Entities {
   createdAt: Generated<Timestamp>;
   deletedAt: Timestamp | null;
   id: Generated<string>;
-  isActive: Generated<boolean | null>;
+  isActive: Generated<boolean>;
   tenantId: string | null;
   updatedAt: Generated<Timestamp>;
 }
@@ -65,7 +61,7 @@ export interface Managers {
   dob: Timestamp | null;
   email: string;
   fullName: string;
-  homePhone: string;
+  homePhone: string | null;
   id: Generated<string>;
   mobile: string;
   updatedAt: Generated<Timestamp>;
@@ -78,7 +74,7 @@ export interface Operators {
   dob: Timestamp | null;
   email: string;
   fullName: string;
-  homePhone: string;
+  homePhone: string | null;
   id: Generated<string>;
   mobile: string;
   updatedAt: Generated<Timestamp>;
@@ -108,7 +104,7 @@ export interface Roles {
   createdAt: Generated<Timestamp>;
   description: string | null;
   id: Generated<string>;
-  isSystem: Generated<boolean | null>;
+  isSystem: Generated<boolean>;
   name: string;
   tenantId: string | null;
   updatedAt: Generated<Timestamp>;
@@ -131,7 +127,7 @@ export interface Tenants {
   deletedAt: Timestamp | null;
   id: Generated<string>;
   name: string;
-  status: Generated<TenantStatus | null>;
+  status: Generated<string>;
   updatedAt: Generated<Timestamp>;
 }
 
@@ -142,7 +138,7 @@ export interface Users {
   dob: Timestamp | null;
   email: string;
   firstName: string;
-  homePhone: string;
+  homePhone: string | null;
   id: Generated<string>;
   lastName: string | null;
   mobile: string;

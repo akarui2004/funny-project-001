@@ -1,32 +1,19 @@
-import {
-  DummyDriver,
-  PostgresAdapter,
-  PostgresIntrospector,
-  PostgresQueryCompiler,
-} from 'kysely';
+import { PostgresDialect } from 'kysely';
 import { defineConfig, getKnexTimestampPrefix } from 'kysely-ctl';
+import { Pool } from 'pg';
+import appConfig from '../src/app/config-loader';
+import { buildPgPoolConfig } from '../src/app/connections/build-pg-pool-config';
 
 export default defineConfig({
-  // replace me with a real dialect instance OR a dialect name + `dialectConfig` prop.
-  dialect: {
-    createAdapter() {
-      return new PostgresAdapter();
-    },
-    createDriver() {
-      return new DummyDriver();
-    },
-    createIntrospector(db) {
-      return new PostgresIntrospector(db);
-    },
-    createQueryCompiler() {
-      return new PostgresQueryCompiler();
-    },
-  },
+  // Same TOML datasource as the app (appDb), so kysely-ctl and the runtime hit the same database
+  dialect: new PostgresDialect({ pool: new Pool(buildPgPoolConfig(appConfig.datasource.master)) }),
   migrations: {
     migrationFolder: '../src/db/migrations',
+    // Keep the project's tracking tables so `yarn db:migrate:status` (Migrator) and kysely-ctl agree
+    migrationTableName: 'platform_migration',
+    migrationLockTableName: 'platform_migration_lock',
     getMigrationPrefix: () => getKnexTimestampPrefix().replace(/_$/, '-')
   },
-  //   plugins: [],
   seeds: {
     seedFolder: '../src/db/seeds',
     getSeedPrefix: () => getKnexTimestampPrefix().replace(/_$/, '-')

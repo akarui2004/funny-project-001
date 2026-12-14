@@ -166,3 +166,6 @@ config/.*.local.toml
 
 # Local planning files (kept on disk, not tracked)
 /plans/
+
+# Ignore mac DS Store
+.DS_Store
