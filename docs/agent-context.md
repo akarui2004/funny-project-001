@@ -29,12 +29,12 @@ for implementation details.
 ## Entry Points And Owners
 
 - Application startup: `src/server.ts`
-- Runtime configuration: `src/app/config-loader/index.ts`
-- Configuration schemas: `src/app/config-loader/schema/`
-- Runtime database connections: `src/app/connections/database.ts`
+- Runtime configuration: `src/core/config-loader/index.ts`
+- Configuration schemas: `src/core/config-loader/schema/`
+- Runtime database connections: `src/core/connections/database.ts`
   (Kysely over `pg`; `appDb.getDb<DB>()` throws if not initialized, like
   `appRedis.getClient()`); TOML -> pool mapping in `build-pg-pool-config.ts`
-- Runtime Redis connections: `src/app/connections/redis.ts`
+- Runtime Redis connections: `src/core/connections/redis.ts`
 - Migration runner and CLI: `src/db/migration-runner.ts` (migration sources,
   `require()`-based provider) and `scripts/db/migrate-cli.ts` (`yarn db:migrate*`).
   See [`docs/database/kysely-and-migrations.md`](database/kysely-and-migrations.md)

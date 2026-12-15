@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { HTTP_CORS_SCHEMA, HTTP_JSON_LIMIT_SCHEMA, HTTP_RATE_LIMIT_SCHEMA, HTTP_TRUST_PROXY_SCHEMA } from 'src/app/config-loader/schema/http.schema';
+import { HTTP_CORS_SCHEMA, HTTP_JSON_LIMIT_SCHEMA, HTTP_RATE_LIMIT_SCHEMA, HTTP_TRUST_PROXY_SCHEMA } from 'src/core/config-loader/schema/http.schema';
 
 describe('HTTP_RATE_LIMIT_SCHEMA', () => {
   const cases: Array<[string, unknown, boolean]> = [

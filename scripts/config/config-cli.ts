@@ -1,6 +1,6 @@
 import ansis from 'ansis';
 import { BaseCli } from 'scripts/base-cli';
-import appConfig from 'src/app/config-loader';
+import appConfig from 'src/core/config-loader';
 import { NODE_ENV } from 'src/constants';
 
 class ConfigCli extends BaseCli {

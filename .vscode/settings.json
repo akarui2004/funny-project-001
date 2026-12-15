@@ -10,5 +10,8 @@
     "editor.defaultFormatter": "vscode.typescript-language-features",
     "editor.formatOnSave": true
   },
+  "[toml]": {
+    "editor.formatOnSave": false
+  },
   "editor.inlineSuggest.enabled": false
 }

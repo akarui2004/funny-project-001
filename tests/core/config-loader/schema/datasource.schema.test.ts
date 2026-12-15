@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { DATASOURCE_MASTER_SCHEMA } from 'src/app/config-loader/schema/datasource.schema';
+import { DATASOURCE_MASTER_SCHEMA } from 'src/core/config-loader/schema/datasource.schema';
 
 const master = (overrides: Record<string, unknown> = {}) => ({
   username: 'user', password: 'pass', pool: {}, option: { ssl: false }, ...overrides,

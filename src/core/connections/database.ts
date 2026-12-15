@@ -1,6 +1,6 @@
 import { Kysely, PostgresDialect, sql } from 'kysely';
 import { Pool } from 'pg';
-import appConfig from 'src/app/config-loader';
+import appConfig from 'src/core/config-loader';
 import { getErrorMessage } from 'src/utils/get-error-message';
 import { createModuleLogger } from 'src/utils/logger';
 import { TDatasourceSchema } from '../config-loader/config.type';

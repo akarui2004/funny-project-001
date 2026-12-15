@@ -15,7 +15,7 @@ Shared helpers and utils are catalogued in [`../reference/helpers-and-utils.md`]
 │   └── db/            # migrate-cli (up/down/status), migration-cli (empty file)
 ├── src/
 │   ├── server.ts      # Entry point
-│   ├── app/           # Runtime wiring: config + connections
+│   ├── core/          # Runtime wiring: config + connections
 │   ├── constants/     # Static values (defaults, environments, logging)
 │   ├── db/            # migrations, blueprint helpers, Kysely migration runner
 │   ├── helpers/       # IP toolkit (ip-helper/, match-ip-rules)
@@ -29,9 +29,9 @@ Shared helpers and utils are catalogued in [`../reference/helpers-and-utils.md`]
 
 ```mermaid
 flowchart TD
-    server["src/server.ts"] --> app["src/app"]
-    app --> config["app/config-loader<br/>(Zod schemas + TOML loader)"]
-    app --> conn["app/connections<br/>(database.ts, redis.ts)"]
+    server["src/server.ts"] --> core["src/core"]
+    core --> config["core/config-loader<br/>(Zod schemas + TOML loader)"]
+    core --> conn["core/connections<br/>(database.ts, redis.ts)"]
 
     config --> constants["src/constants<br/>(defaults, environments, logging)"]
     conn --> config

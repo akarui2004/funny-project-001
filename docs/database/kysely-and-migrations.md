@@ -7,8 +7,8 @@ objects. Migrations run through Kysely's `Migrator`, wrapped by a small project 
 ```mermaid
 flowchart LR
     toml["config/*.toml<br/>datasource.master"] --> loader["appConfig<br/>(Zod validated)"]
-    loader --> mapper["buildPgPoolConfig()<br/>src/app/connections/build-pg-pool-config.ts"]
-    mapper --> appDb["appDb<br/>src/app/connections/database.ts"]
+    loader --> mapper["buildPgPoolConfig()<br/>src/core/connections/build-pg-pool-config.ts"]
+    mapper --> appDb["appDb<br/>src/core/connections/database.ts"]
     appDb --> server["src/server.ts (runtime)"]
     appDb --> cli["scripts/db/migrate-cli.ts<br/>(yarn db:migrate*)"]
     cli --> runner["src/db/migration-runner.ts<br/>(Migrator per source)"]

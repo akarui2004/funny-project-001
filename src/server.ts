@@ -1,6 +1,6 @@
 import { Server } from 'http';
 import { sql } from 'kysely';
-import { appConfig, appDb, appRedis } from 'src/app';
+import { appConfig, appDb, appRedis } from 'src/core';
 import { NODE_ENV } from 'src/constants';
 import { createHttpApp } from 'src/http/create-http-app';
 import { listRoutes } from 'src/http/route-listing';

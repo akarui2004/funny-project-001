@@ -2,7 +2,7 @@ import cors from 'cors';
 import express, { Express } from 'express';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
-import type { THttpSchema } from 'src/app/config-loader/config.type';
+import type { THttpSchema } from 'src/core/config-loader/config.type';
 import { createModuleLogger } from 'src/utils';
 import { HttpError } from './errors/http-error';
 import { errorHandler, notFoundHandler, requestLogger } from './middlewares';
