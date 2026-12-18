@@ -1,4 +1,5 @@
 export * from './defaults';
+export * from './enums';
 export * from './environments';
 export * from './logging';
 export * from './permissions';

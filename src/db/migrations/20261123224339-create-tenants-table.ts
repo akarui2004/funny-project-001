@@ -1,14 +1,20 @@
 import { sql, type Kysely } from 'kysely';
-import { oneOf, primaryKey, softDelete, timestamps } from 'src/db/migration-blueprint';
+import { TENANT_STATUSES } from 'src/constants';
+import { primaryKey, softDelete, timestamps } from 'src/db/migration-blueprint';
 
 // Kysely<any>: migrations run against whatever schema exists at this point in history.
 // Column conventions (primaryKey, timestamps, softDelete, oneOf, nonNegative): src/db/migration-blueprint.ts
 export async function up(db: Kysely<any>): Promise<void> {
+  await db.schema
+    .createType('tenant_status')
+    .asEnum([...TENANT_STATUSES])
+    .execute();
+
   await db.schema.createTable('tenants').ifNotExists()
     .$call(primaryKey)
     .addColumn('code', 'varchar(2048)', (col) => col.notNull())
     .addColumn('name', 'varchar(1024)', (col) => col.notNull())
-    .addColumn('status', 'varchar(32)', (col) => col.notNull().defaultTo('active').check(oneOf('status', ['active', 'deactive', 'suspended'])))
+    .addColumn('status', sql`tenant_status`, (col) => col.notNull().defaultTo('active'))
     .$call(softDelete)
     .$call(timestamps)
     .execute();
@@ -63,4 +69,5 @@ export async function up(db: Kysely<any>): Promise<void> {
 export async function down(db: Kysely<any>): Promise<void> {
   await db.schema.dropTable('tenant_domains').execute();
   await db.schema.dropTable('tenants').execute();
+  await db.schema.dropType('tenant_status').execute();
 }
