@@ -1,7 +1,7 @@
 import ansis from 'ansis';
 import { Argument, Command } from 'commander';
 import { BaseCli } from 'scripts/base-cli';
-import { appDb } from 'src/app/connections/database';
+import { appDb } from 'src/core/connections/database';
 import type { MigrationSource } from 'src/db/migration-runner';
 import { createMigrator, MIGRATION_SOURCES } from 'src/db/migration-runner';
 

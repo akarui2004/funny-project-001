@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { REDIS_SCHEMA } from 'src/app/config-loader/schema/redis.schema';
+import { REDIS_SCHEMA } from 'src/core/config-loader/schema/redis.schema';
 
 const withPrefix = (keyPrefix: string) => {
   const conn = { keyPrefix, option: {} };

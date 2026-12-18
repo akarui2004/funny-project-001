@@ -20,8 +20,8 @@ All imports use the `src/...` alias, never relative paths across folders.
 | Throw an HTTP error | `HttpError.notFound(...)` etc. | `src/http/errors/http-error` |
 | Validate params / body / query with Zod | `validateRequest({...})` | `src/http/middlewares` |
 | Restrict / block routes by IP | `ipAllowlist(rules)` / `ipBlacklist(rules)` | `src/http/middlewares` |
-| Read config | `appConfig` | `src/app` |
-| Query PostgreSQL / Redis | `appDb.getDb<DB>()` / `appRedis.getClient(...)` | `src/app` |
+| Read config | `appConfig` | `src/core` |
+| Query PostgreSQL / Redis | `appDb.getDb<DB>()` / `appRedis.getClient(...)` | `src/core` |
 | Get project / config / logs paths | `DEFAULTS.ROOT_DIR`, `.CONFIG_DIR`, `.LOGS_DIR` | `src/constants` |
 | Define migration columns | `primaryKey`, `timestamps`, `softDelete`, `oneOf`, `nonNegative` | `src/db/migration-blueprint` |
 
@@ -167,10 +167,10 @@ They are already mounted; do not mount twice.
 
 ---
 
-## Config, DB, Redis — `src/app`
+## Config, DB, Redis — `src/core`
 
 ```ts
-import { appConfig, appDb, appRedis } from 'src/app';
+import { appConfig, appDb, appRedis } from 'src/core';
 
 appConfig.http.jsonLimit;            // validated, typed config (TConfigSchema)
 const db = appDb.getDb<DB>();        // Kysely instance; throws if not initialized

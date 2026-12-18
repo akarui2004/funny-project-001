@@ -1,6 +1,6 @@
 import { Kysely, Transaction } from 'kysely';
-import { appDb } from 'src/app';
-import { TDatasourceSchema } from 'src/app/config-loader/config.type';
+import { appDb } from 'src/core';
+import { TDatasourceSchema } from 'src/core/config-loader/config.type';
 import { DB } from 'src/types/database-types';
 
 export type DbConnection = Kysely<DB> | Transaction<DB>;

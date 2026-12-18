@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { AUTH_ACCESS_TTL_SCHEMA, AUTH_REFRESH_TTL_SCHEMA, AUTH_SCHEMA } from 'src/app/config-loader/schema/auth.schema';
+import { AUTH_ACCESS_TTL_SCHEMA, AUTH_REFRESH_TTL_SCHEMA, AUTH_SCHEMA } from 'src/core/config-loader/schema/auth.schema';
 
 const ttl = (value: number) => ({ api: value, ops: value, manager: value });
 

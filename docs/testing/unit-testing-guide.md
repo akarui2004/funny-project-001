@@ -35,7 +35,7 @@ it instead of the shell (zsh and sh expand `**` differently).
 tests/
 ├── reporters/pretty-reporter.mts   # custom node:test reporter used by `yarn test`
 ├── tsconfig.json                   # extends ../tsconfig.test.json for the editor
-├── app/config-loader/schema/       # Zod schema rules
+├── core/config-loader/schema/      # Zod schema rules
 ├── helpers/                        # match-ip-rules, ip-helper/ (parsers, version-detector)
 ├── http/errors/                    # http-error
 ├── http/middlewares/               # error-handler, validate-request
@@ -78,7 +78,7 @@ describe('getIPVersion', () => {
 });
 ```
 
-See also `tests/app/config-loader/schema/redis.schema.test.ts` (accept/reject
+See also `tests/core/config-loader/schema/redis.schema.test.ts` (accept/reject
 table) and `tests/db/migration-blueprint.test.ts` (pins emitted DDL).
 
 ### 3.2 Express middleware with a fake `req` / `res` / `next`
@@ -144,7 +144,7 @@ function and test that instead.
 
 | Code | Reason | Unblock by |
 |------|--------|------------|
-| `src/app/connections/*`, migrations | Need real PostgreSQL/Redis | Integration tests (none yet) |
+| `src/core/connections/*`, migrations | Need real PostgreSQL/Redis | Integration tests (none yet) |
 
 ## Checklist
 

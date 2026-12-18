@@ -60,7 +60,7 @@ Conventions already used in the codebase; follow them for new code:
 ## Configuration
 
 - Add configuration fields to the TOML schema in
-  `src/app/config-loader/schema/` before consuming them in application code.
+  `src/core/config-loader/schema/` before consuming them in application code.
 - Keep parsing and validation at the configuration boundary. Application
   modules should consume typed config rather than reading `process.env`
   directly.
@@ -68,7 +68,7 @@ Conventions already used in the codebase; follow them for new code:
   Never place credentials in committed TOML, source, logs, or documentation.
 - Preserve the merge order `base -> environment -> environment.local`.
 - The migration CLI connects through `appDb`, like the app; change connection
-  options in `buildPgPoolConfig` (`src/app/connections/build-pg-pool-config.ts`)
+  options in `buildPgPoolConfig` (`src/core/connections/build-pg-pool-config.ts`)
   so both stay in sync.
 
 ## Express And Startup
@@ -175,7 +175,7 @@ Skip unit tests for:
 
 - Composition and startup (`src/server.ts`), barrels (`index.ts`), `*.type.ts`,
   and constants.
-- Connection managers (`src/app/connections/`) and migrations; they need real
+- Connection managers (`src/core/connections/`) and migrations; they need real
   PostgreSQL/Redis and belong in integration tests.
 - Trivial one-liners and thin wrappers over a library (`logger.ts`,
   `not-found-handler.ts`) unless they gain logic.

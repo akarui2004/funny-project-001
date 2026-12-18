@@ -5,9 +5,13 @@
 
 import type { ColumnType } from "kysely";
 
+export type CredentialType = "oauth" | "password" | "public_key" | "totp";
+
 export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
   ? ColumnType<S, I | undefined, U>
   : ColumnType<T, T | undefined, T>;
+
+export type TenantStatus = "active" | "deactive" | "suspended";
 
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 
@@ -17,7 +21,7 @@ export interface Credentials {
   id: Generated<string>;
   identifier: string;
   secret: string;
-  type: Generated<string>;
+  type: Generated<CredentialType>;
   updatedAt: Generated<Timestamp>;
 }
 
@@ -127,7 +131,7 @@ export interface Tenants {
   deletedAt: Timestamp | null;
   id: Generated<string>;
   name: string;
-  status: Generated<string>;
+  status: Generated<TenantStatus>;
   updatedAt: Generated<Timestamp>;
 }
 

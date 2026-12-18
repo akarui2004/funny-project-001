@@ -1,5 +1,5 @@
 import RedisClient, { Redis as IORedisInstance } from 'ioredis';
-import appConfig from 'src/app/config-loader';
+import appConfig from 'src/core/config-loader';
 import { createModuleLogger } from 'src/utils/logger';
 import { TRedisSchema } from '../config-loader/config.type';
 

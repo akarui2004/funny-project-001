@@ -56,8 +56,8 @@ The server listens on `env.port` (default `3000`). Logs go to the console and to
 config/                  TOML config: base -> <env> -> <env>.local (ignored)
 src/
 ├── server.ts            bootstrap() / shutdown()
-├── app/
-│   ├── config/          TOML loader + Zod schemas
+├── core/
+│   ├── config-loader/   TOML loader + Zod schemas
 │   └── connections/     appDb (Kysely + pg pool), appRedis (ioredis)
 ├── db/
 │   ├── migrations/

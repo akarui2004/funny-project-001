@@ -1,8 +1,8 @@
 import { PostgresDialect } from 'kysely';
 import { defineConfig, getKnexTimestampPrefix } from 'kysely-ctl';
 import { Pool } from 'pg';
-import appConfig from '../src/app/config-loader';
-import { buildPgPoolConfig } from '../src/app/connections/build-pg-pool-config';
+import appConfig from '../src/core/config-loader';
+import { buildPgPoolConfig } from '../src/core/connections/build-pg-pool-config';
 
 export default defineConfig({
   // Same TOML datasource as the app (appDb), so kysely-ctl and the runtime hit the same database

@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildPgPoolConfig } from 'src/app/connections/build-pg-pool-config';
-import type { TMasterDatasourceSchema } from 'src/app/config-loader/config.type';
+import { buildPgPoolConfig } from 'src/core/connections/build-pg-pool-config';
+import type { TMasterDatasourceSchema } from 'src/core/config-loader/config.type';
 
 const datasource = (overrides: Partial<TMasterDatasourceSchema> = {}): TMasterDatasourceSchema => ({
   dialect: 'postgres',
