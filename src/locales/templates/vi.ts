@@ -1,4 +1,5 @@
-import { LocaleMessages } from './en'
+import { DeepString } from 'src/types';
+import { en } from './en';
 
 export const vi = {
   common: {
@@ -13,4 +14,4 @@ export const vi = {
       field_required: "{{field}} là bắt buộc",
     },
   },
-} as const satisfies LocaleMessages;
+} as const satisfies DeepString<typeof en>;

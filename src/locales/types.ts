@@ -1,5 +1,7 @@
-import { LocaleMessages } from './templates/en';
+import { DeepString } from 'src/types';
+import { en } from './templates/en';
 
+export type LocaleMessages = DeepString<typeof en>;
 export type Locale = 'en' | 'vi';
 
 // Recursively extracts all dot-nation leaf keys:
